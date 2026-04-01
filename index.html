@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NusaLink AI - Dashboard Prototipe</title>
+    <!-- Tailwind CSS untuk styling cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(51, 65, 85, 0.5); }
+        .gradient-text { background: linear-gradient(90deg, #22d3ee, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .chat-container { height: calc(100vh - 300px); }
+        /* Animasi sederhana */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    </style>
+</head>
+<body class="overflow-hidden">
+
+    <div class="flex h-screen">
+        <!-- SIDEBAR -->
+        <aside class="w-64 glass-card border-r border-slate-800 flex flex-col hidden md:flex">
+            <div class="p-6 border-b border-slate-800 flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-tr from-cyan-500 to-emerald-500 rounded-xl flex items-center justify-center font-bold text-white shadow-lg">N</div>
+                <h1 class="text-xl font-bold tracking-tight">NusaLink <span class="text-cyan-400">AI</span></h1>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+                <button onclick="switchTab('dashboard')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition text-slate-400 hover:text-white" data-active="true">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </button>
+                <button onclick="switchTab('workspace')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition text-slate-400 hover:text-white">
+                    <i data-lucide="message-square"></i> AI Workspace
+                </button>
+                <button onclick="switchTab('matching')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition text-slate-400 hover:text-white">
+                    <i data-lucide="zap"></i> Smart Matching
+                </button>
+                <button onclick="switchTab('earnings')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition text-slate-400 hover:text-white">
+                    <i data-lucide="wallet"></i> Penghasilan
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800">
+                <div class="flex items-center gap-3 px-2 py-3 glass-card rounded-xl">
+                    <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center font-bold">DK</div>
+                    <div class="flex-1 overflow-hidden">
+                        <p class="text-xs font-bold truncate">Dhani Kartika</p>
+                        <p class="text-[10px] text-slate-400">Pekerja Lepas IT</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 flex flex-col relative overflow-hidden bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-slate-950">
+            
+            <!-- HEADER -->
+            <header class="h-16 border-b border-slate-800 flex items-center justify-between px-8 bg-slate-950/50 backdrop-blur-md z-10">
+                <h2 id="current-tab-title" class="text-lg font-semibold text-white">Dashboard Overview</h2>
+                <div class="flex items-center gap-4">
+                    <div class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[11px] font-medium flex items-center gap-2">
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                        Blockchain Online
+                    </div>
+                    <button class="p-2 hover:bg-slate-800 rounded-full text-slate-400"><i data-lucide="bell" class="w-5 h-5"></i></button>
+                </div>
+            </header>
+
+            <!-- CONTENT SECTIONS -->
+            <div id="content-view" class="flex-1 overflow-y-auto p-8">
+                
+                <!-- TAB 1: DASHBOARD -->
+                <div id="tab-dashboard" class="animate-fade-in space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="glass-card p-6 rounded-2xl">
+                            <p class="text-slate-400 text-sm mb-1">Total Pendapatan</p>
+                            <h3 class="text-3xl font-bold text-white">Rp 24.500.000</h3>
+                            <p class="text-xs text-emerald-400 mt-2 flex items-center gap-1">
+                                <i data-lucide="trending-up" class="w-3 h-3"></i> +12% dari bulan lalu
+                            </p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl">
+                            <p class="text-slate-400 text-sm mb-1">Dana dalam Escrow</p>
+                            <h3 class="text-3xl font-bold text-cyan-400">$1,450.00</h3>
+                            <p class="text-xs text-slate-400 mt-2 flex items-center gap-1">
+                                <i data-lucide="shield-check" class="w-3 h-3 text-cyan-500"></i> Terjamin aman di Polygon L2
+                            </p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl">
+                            <p class="text-slate-400 text-sm mb-1">Proyek Aktif</p>
+                            <h3 class="text-3xl font-bold text-white">3</h3>
+                            <p class="text-xs text-slate-400 mt-2">1 Perlu perhatian khusus</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="glass-card p-6 rounded-2xl">
+                            <div class="flex justify-between items-center mb-6">
+                                <h4 class="font-bold">Proyek Terbaru</h4>
+                                <button class="text-xs text-cyan-400 hover:underline">Lihat Semua</button>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-slate-900/50 border border-slate-800 rounded-xl">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-400">JD</div>
+                                        <div>
+                                            <p class="text-sm font-bold">E-Commerce Frontend</p>
+                                            <p class="text-[10px] text-slate-500">Klien: John Doe (USA)</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-sm font-bold">$1,200</p>
+                                        <p class="text-[10px] text-emerald-400">Berjalan</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-slate-900/50 border border-slate-800 rounded-xl">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center text-purple-400">YK</div>
+                                        <div>
+                                            <p class="text-sm font-bold">Smart Contract Audit</p>
+                                            <p class="text-[10px] text-slate-500">Klien: Yumi K. (Japan)</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-sm font-bold">$250</p>
+                                        <p class="text-[10px] text-cyan-400">Review</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Smart Match Suggestion -->
+                        <div class="glass-card p-6 rounded-2xl border-l-4 border-cyan-500">
+                            <h4 class="font-bold mb-4 flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-cyan-400"></i> Smart Matching Suggestion
+                            </h4>
+                            <p class="text-sm text-slate-400 mb-6">Berdasarkan repositori GitHub Anda, kami menemukan proyek yang cocok dengan keahlian Anda:</p>
+                            <div class="p-5 bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl border border-slate-700">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h5 class="font-bold text-lg text-white">Fullstack DApp Developer</h5>
+                                        <p class="text-xs text-slate-400">Fintech Startup (London, UK)</p>
+                                    </div>
+                                    <div class="px-3 py-1 bg-cyan-500/20 text-cyan-400 rounded-full text-[10px] font-bold border border-cyan-500/30">98% Match</div>
+                                </div>
+                                <div class="flex gap-2 mb-4">
+                                    <span class="text-[9px] bg-slate-700 px-2 py-1 rounded">React.js</span>
+                                    <span class="text-[9px] bg-slate-700 px-2 py-1 rounded">Solidity</span>
+                                    <span class="text-[9px] bg-slate-700 px-2 py-1 rounded">FastAPI</span>
+                                </div>
+                                <button class="w-full bg-cyan-600 hover:bg-cyan-500 py-2.5 rounded-xl text-sm font-bold transition">Kirim Proposal</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: WORKSPACE -->
+                <div id="tab-workspace" class="hidden animate-fade-in h-full flex flex-col">
+                    <div class="flex flex-1 gap-6 overflow-hidden">
+                        <!-- Chat List -->
+                        <div class="w-1/3 glass-card rounded-2xl p-4 hidden lg:flex flex-col gap-4">
+                            <h4 class="font-bold px-2">Obrolan Aktif</h4>
+                            <div class="space-y-2">
+                                <div class="p-4 bg-slate-800 rounded-xl border border-cyan-500/50 cursor-pointer">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center font-bold">JD</div>
+                                        <div class="flex-1">
+                                            <p class="text-sm font-bold">John Doe</p>
+                                            <p class="text-xs text-cyan-400 truncate">Typing translation...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 hover:bg-slate-800/50 rounded-xl cursor-pointer transition">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center font-bold">YK</div>
+                                        <div class="flex-1">
+                                            <p class="text-sm font-bold">Yumi K.</p>
+                                            <p class="text-xs text-slate-500 truncate">I understand, let's proceed.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Interface -->
+                        <div class="flex-1 glass-card rounded-2xl flex flex-col overflow-hidden relative">
+                            <!-- Workspace Header -->
+                            <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/40">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center font-bold text-sm">JD</div>
+                                    <div>
+                                        <p class="text-sm font-bold">John Doe</p>
+                                        <p class="text-[10px] text-emerald-400 flex items-center gap-1">
+                                            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span> Online
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="p-2 hover:bg-slate-800 rounded-lg text-slate-400"><i data-lucide="phone" class="w-4 h-4"></i></button>
+                                    <button class="p-2 hover:bg-slate-800 rounded-lg text-slate-400"><i data-lucide="video" class="w-4 h-4"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Chat Content (Mocked) -->
+                            <div id="chat-box" class="flex-1 p-6 overflow-y-auto space-y-6">
+                                <!-- Message 1 -->
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-blue-500 shrink-0 flex items-center justify-center font-bold text-xs">JD</div>
+                                    <div class="max-w-[80%]">
+                                        <div class="bg-slate-800 p-3 rounded-2xl rounded-tl-none border border-slate-700">
+                                            <p class="text-sm">Hi Dhani, can we speed up the integration for the API? We're aiming for a release tomorrow.</p>
+                                        </div>
+                                        <div class="mt-2 flex items-start gap-2 bg-slate-900/80 p-2 rounded-xl border border-cyan-500/20">
+                                            <i data-lucide="languages" class="w-3 h-3 text-cyan-400 mt-1"></i>
+                                            <p class="text-xs text-slate-400 italic font-light">"Halo Dhani, bisakah kita mempercepat integrasi API-nya? Kita menargetkan rilis besok."</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Message 2 -->
+                                <div class="flex gap-4 flex-row-reverse">
+                                    <div class="w-8 h-8 rounded-full bg-emerald-500 shrink-0 flex items-center justify-center font-bold text-xs text-white">DK</div>
+                                    <div class="max-w-[80%] flex flex-col items-end">
+                                        <div class="bg-cyan-600 p-3 rounded-2xl rounded-tr-none text-sm text-white shadow-lg">
+                                            Aman pak, fitur translasi AI-nya sudah beres. Tinggal nunggu verifikasi dari sisi bapak saja.
+                                        </div>
+                                        <div class="mt-2 flex items-start gap-2 bg-slate-900/80 p-2 rounded-xl border border-emerald-500/20 text-right justify-end">
+                                            <p class="text-xs text-slate-400 italic font-light">"All good sir, the AI translation feature is done. Just waiting for verification from your side."</p>
+                                            <i data-lucide="languages" class="w-3 h-3 text-emerald-400 mt-1"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Input Area -->
+                            <div class="p-4 bg-slate-900/50 border-t border-slate-800">
+                                <div class="flex gap-3">
+                                    <button class="p-3 bg-slate-800 rounded-xl hover:bg-slate-700 text-slate-400"><i data-lucide="paperclip" class="w-5 h-5"></i></button>
+                                    <div class="relative flex-1">
+                                        <input type="text" placeholder="Ketik dalam Bahasa Indonesia..." class="w-full bg-slate-800 border border-slate-700 rounded-xl py-3 px-4 text-sm focus:outline-none focus:border-cyan-500">
+                                        <button class="absolute right-3 top-2.5 p-1.5 bg-cyan-600 rounded-lg text-white"><i data-lucide="send" class="w-4 h-4"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Escrow Status -->
+                        <div class="w-72 hidden xl:flex flex-col gap-6">
+                            <div class="glass-card p-6 rounded-2xl">
+                                <h4 class="font-bold text-sm mb-4 flex items-center gap-2">
+                                    <i data-lucide="lock" class="w-4 h-4 text-emerald-400"></i> Escrow Status
+                                </h4>
+                                <div class="text-center p-4 bg-slate-900 rounded-xl border border-slate-800 mb-4">
+                                    <p class="text-[10px] text-slate-500 uppercase tracking-widest">Dana Terkunci</p>
+                                    <h5 class="text-2xl font-bold text-white">$1,200.00</h5>
+                                </div>
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex justify-between text-[10px]">
+                                        <span class="text-slate-500">Fee Platform</span>
+                                        <span class="text-emerald-400 font-bold">0% (Rp 0)</span>
+                                    </div>
+                                    <div class="flex justify-between text-[10px]">
+                                        <span class="text-slate-500">Kurs Konversi</span>
+                                        <span class="text-white">Rp 15.650</span>
+                                    </div>
+                                </div>
+                                <button onclick="simulateRelease()" id="btn-release" class="w-full py-2.5 bg-slate-800 text-slate-500 rounded-xl text-xs font-bold border border-slate-700 cursor-not-allowed">
+                                    Selesaikan Milestone
+                                </button>
+                                <p class="text-[9px] text-center text-slate-600 mt-3 italic">Dana akan cair secara otomatis setelah milestone disetujui klien.</p>
+                            </div>
+
+                            <div class="glass-card p-5 rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-950/30">
+                                <h4 class="font-bold text-sm mb-2">Punya Kendala?</h4>
+                                <p class="text-[10px] text-slate-400 mb-4">AI Mediator kami siap membantu meninjau kontrak jika ada kesalahpahaman.</p>
+                                <button class="w-full py-2 bg-slate-900/50 rounded-lg text-[10px] font-bold border border-slate-700 hover:bg-slate-800 transition">Buka Sengketa</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: SMART MATCHING -->
+                <div id="tab-matching" class="hidden animate-fade-in space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="text-2xl font-bold">Proyek yang Cocok Untukmu</h3>
+                            <p class="text-sm text-slate-400">Analisis berdasarkan repositori GitHub dan riwayat pengerjaan proyek Anda.</p>
+                        </div>
+                        <button class="bg-cyan-600 hover:bg-cyan-500 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Segarkan Analisis
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Match 1 -->
+                        <div class="glass-card p-6 rounded-2xl hover:border-cyan-500/50 transition">
+                            <div class="flex justify-between mb-4">
+                                <span class="bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-2 py-1 rounded">High Confidence</span>
+                                <span class="text-cyan-400 font-bold">98% Match</span>
+                            </div>
+                            <h4 class="font-bold text-lg mb-1">Blockchain Engineer</h4>
+                            <p class="text-xs text-slate-400 mb-4">CryptoNexus (San Francisco)</p>
+                            <div class="space-y-4">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-500">Anggaran:</span>
+                                    <span class="text-white font-bold">$3,500 - $5,000</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="text-[9px] bg-slate-800 px-2 py-1 rounded">Solidity</span>
+                                    <span class="text-[9px] bg-slate-800 px-2 py-1 rounded">Ethers.js</span>
+                                </div>
+                                <button class="w-full py-2 bg-cyan-600 rounded-xl text-xs font-bold">Ajukan Bid</button>
+                            </div>
+                        </div>
+                        <!-- Match 2 -->
+                        <div class="glass-card p-6 rounded-2xl hover:border-cyan-500/50 transition">
+                            <div class="flex justify-between mb-4">
+                                <span class="bg-yellow-500/20 text-yellow-400 text-[10px] font-bold px-2 py-1 rounded">Niche Skill</span>
+                                <span class="text-cyan-400 font-bold">85% Match</span>
+                            </div>
+                            <h4 class="font-bold text-lg mb-1">Backend Python Dev</h4>
+                            <p class="text-xs text-slate-400 mb-4">EduTech (Sydney, AU)</p>
+                            <div class="space-y-4">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-500">Anggaran:</span>
+                                    <span class="text-white font-bold">$1,800 - $2,200</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="text-[9px] bg-slate-800 px-2 py-1 rounded">Django</span>
+                                    <span class="text-[9px] bg-slate-800 px-2 py-1 rounded">MLOps</span>
+                                </div>
+                                <button class="w-full py-2 bg-slate-800 rounded-xl text-xs font-bold border border-slate-700">Detail Proyek</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: EARNINGS -->
+                <div id="tab-earnings" class="hidden animate-fade-in space-y-6">
+                    <div class="glass-card p-8 rounded-3xl bg-gradient-to-br from-slate-900 to-emerald-950/20 overflow-hidden relative">
+                        <div class="relative z-10">
+                            <p class="text-slate-400 mb-2 uppercase tracking-widest text-[10px] font-bold">Saldo Tersedia</p>
+                            <h3 class="text-5xl font-extrabold text-white mb-8">Rp 12.780.000</h3>
+                            <div class="flex gap-4">
+                                <button class="bg-emerald-600 hover:bg-emerald-500 px-6 py-3 rounded-2xl text-sm font-bold shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+                                    <i data-lucide="download" class="w-4 h-4"></i> Tarik Tunai ke Bank
+                                </button>
+                                <button class="bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-2xl text-sm font-bold border border-slate-700 transition">
+                                    Riwayat Transaksi
+                                </button>
+                            </div>
+                        </div>
+                        <i data-lucide="wallet" class="absolute -right-10 -bottom-10 w-64 h-64 text-emerald-500/5 rotate-12"></i>
+                    </div>
+
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-800/50">
+                                <tr>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Tanggal</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Keterangan</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Mata Uang</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Jumlah (IDR)</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800">
+                                <tr>
+                                    <td class="px-6 py-4 text-sm">24 Mar 2026</td>
+                                    <td class="px-6 py-4 text-sm font-medium">Pembayaran Milestone #1 - E-Commerce</td>
+                                    <td class="px-6 py-4 text-sm">$400.00</td>
+                                    <td class="px-6 py-4 text-sm text-emerald-400 font-bold">Rp 6.260.000</td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 text-[10px] rounded">Berhasil</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 text-sm">20 Mar 2026</td>
+                                    <td class="px-6 py-4 text-sm font-medium">Penarikan Tunai ke Bank Mandiri</td>
+                                    <td class="px-6 py-4 text-sm">-</td>
+                                    <td class="px-6 py-4 text-sm text-white font-bold">(Rp 5.000.000)</td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 text-[10px] rounded">Berhasil</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- MODAL SIMULASI SUKSES (HIDDEN) -->
+            <div id="modal-success" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+                <div class="glass-card p-10 rounded-3xl max-w-sm w-full text-center animate-fade-in shadow-2xl">
+                    <div class="w-20 h-20 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="check-circle" class="w-12 h-12"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Milestone Selesai!</h3>
+                    <p class="text-slate-400 text-sm mb-8">Dana $400.00 telah dilepaskan dari Escrow dan dikonversi ke Rp 6.260.000. Cek saldo Anda sekarang.</p>
+                    <button onclick="closeModal()" class="w-full py-3 bg-emerald-600 rounded-xl font-bold hover:bg-emerald-500 transition">Mantap!</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- SCRIPT LOGIC -->
+    <script>
+        // Inisialisasi Ikon
+        lucide.createIcons();
+
+        // Navigasi Tab
+        function switchTab(tabId) {
+            // Sembunyikan semua konten
+            const tabs = ['dashboard', 'workspace', 'matching', 'earnings'];
+            tabs.forEach(id => {
+                document.getElementById('tab-' + id).classList.add('hidden');
+            });
+
+            // Tampilkan tab yang dipilih
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            // Update Header Title
+            const titles = {
+                dashboard: 'Dashboard Overview',
+                workspace: 'AI Collaboration Workspace',
+                matching: 'Smart Skill Matching Analysis',
+                earnings: 'Manajemen Keuangan & Devisa'
+            };
+            document.getElementById('current-tab-title').innerText = titles[tabId];
+
+            // Update Style Tombol Navigasi
+            const btns = document.querySelectorAll('.nav-btn');
+            btns.forEach(btn => {
+                if(btn.innerText.toLowerCase().includes(tabId)) {
+                    btn.classList.add('bg-slate-800', 'text-white');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('bg-slate-800', 'text-white');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+        }
+
+        // Simulasi Lepas Dana Escrow
+        function simulateRelease() {
+            // Hanya simulasi
+            document.getElementById('modal-success').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-success').classList.add('hidden');
+            switchTab('earnings');
+        }
+
+        // Dummy Timer untuk Simulasi "John Doe Typing"
+        setTimeout(() => {
+            const btn = document.getElementById('btn-release');
+            btn.classList.remove('cursor-not-allowed', 'text-slate-500');
+            btn.classList.add('bg-emerald-600', 'text-white', 'hover:bg-emerald-500', 'transition');
+            btn.innerHTML = 'Klaim Pembayaran ($400)';
+        }, 5000);
+
+    </script>
+</body>
+</html>
